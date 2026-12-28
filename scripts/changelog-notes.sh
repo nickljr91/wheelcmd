@@ -55,7 +55,7 @@ case "${MODE}" in
         exit 0
         ;;
     --html)
-        # Tiny Markdown → HTML: ### headings, bullet lists (with wrapped lines), paragraphs.
+        # Tiny Markdown → HTML: ### headings, bullet lists (with wrapped lines), paragraphs, links.
         printf '%s\n' "${SECTION}" | awk '
             function esc(s) { gsub(/&/, "\\&amp;", s); gsub(/</, "\\&lt;", s); gsub(/>/, "\\&gt;", s); return s }
             function close_list() { if (inlist) { print "</ul>"; inlist = 0 } }
@@ -66,7 +66,7 @@ case "${MODE}" in
             { line = $0; sub(/^[ \t]+/, "", line)
               if (item != "") { item = item " " line } else { close_list(); print "<p>" esc(line) "</p>" } }
             END { close_item(); close_list() }
-        '
+        ' | sed -E 's#\[([^]]+)\]\((https?://[^)" ]+)\)#<a href="\2">\1</a>#g'
         ;;
     "")
         printf '%s\n' "${SECTION}"

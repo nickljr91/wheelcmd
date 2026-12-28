@@ -10,12 +10,16 @@ notes for the next version and is never shown in the app.
 
 ## Unreleased
 
+## 2.21 — 2026-12-28
+
 ### General
 - wheelcmd is now free. Every feature is unlocked for everyone: unlimited items and
   sub-items, per-app wheels, import/export and dynamic script arguments.
 - No license key, trial or account. The License tab is gone and wheelcmd no longer
   checks in with a license server. If you already had a license, there is nothing
   you need to do.
+- wheelcmd is now open source. The code is at
+  [github.com/nickljr91/wheelcmd](https://github.com/nickljr91/wheelcmd).
 
 ## 2.20 — 2026-10-21
 

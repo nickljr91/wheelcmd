@@ -9,9 +9,6 @@ Get the latest signed and notarized build from the
 [Releases page](https://github.com/nickljr91/wheelcmd/releases/latest). Requires
 macOS 14 (Sonoma) or later. Open the DMG and drag **wheelcmd** to Applications.
 
-> Builds up to 2.20 still show the old trial and license screen. The source here has
-> already removed it, and the next release (2.21) will too.
-
 ## Features
 
 - **Radial Menu**: Press Shift+Z (customizable) anywhere to show a circular menu
