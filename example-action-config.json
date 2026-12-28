@@ -1,0 +1,103 @@
+[
+  {
+    "id": "example-script-1",
+    "label": "Build Project",
+    "icon": "hammer.fill",
+    "actionType": {
+      "executeScript": {
+        "path": "~/projects/build.sh",
+        "arguments": ["--release"]
+      }
+    },
+    "order": 0
+  },
+  {
+    "id": "example-folder-1",
+    "label": "Open Projects",
+    "icon": "folder.fill",
+    "actionType": {
+      "openFolder": {
+        "path": "~/Projects"
+      }
+    },
+    "order": 1
+  },
+  {
+    "id": "example-file-1",
+    "label": "Edit Config",
+    "icon": "doc.text.fill",
+    "actionType": {
+      "openFile": {
+        "path": "~/.zshrc",
+        "applicationPath": "/Applications/TextEdit.app"
+      }
+    },
+    "order": 2
+  },
+  {
+    "id": "example-url-1",
+    "label": "GitHub",
+    "icon": "link.circle.fill",
+    "actionType": {
+      "openURL": "https://github.com"
+    },
+    "order": 3
+  },
+  {
+    "id": "example-screenshot-1",
+    "label": "Screenshot",
+    "icon": "camera.fill",
+    "actionType": {
+      "captureScreenshot": {
+        "type": "screen",
+        "savePath": null
+      }
+    },
+    "order": 4
+  },
+  {
+    "id": "example-screenshot-2",
+    "label": "Window Shot",
+    "icon": "camera.viewfinder",
+    "actionType": {
+      "captureScreenshot": {
+        "type": "window",
+        "savePath": "~/Pictures"
+      }
+    },
+    "order": 5
+  },
+  {
+    "id": "example-submenu-1",
+    "label": "Development",
+    "icon": "chevron.left.forwardslash.chevron.right",
+    "actionType": {
+      "custom": "dev_menu"
+    },
+    "subItems": [
+      {
+        "id": "example-submenu-1-1",
+        "label": "Open Applications",
+        "icon": "folder.fill",
+        "actionType": {
+          "openFolder": {
+            "path": "/Applications"
+          }
+        },
+        "order": 0
+      },
+      {
+        "id": "example-submenu-1-2",
+        "label": "Open VS Code",
+        "icon": "chevron.left.forwardslash.chevron.right",
+        "actionType": {
+          "openFolder": {
+            "path": "~/Projects"
+          }
+        },
+        "order": 1
+      }
+    ],
+    "order": 6
+  }
+]

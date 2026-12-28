@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>wheelcmd</string>
+	<key>CFBundleDisplayName</key>
+	<string>wheelcmd</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>7</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLName</key>
+			<string>com.wheelcmd.ask</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>wheelcmd</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2025 wheelcmd. All rights reserved.</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>wheelcmd needs screen recording permission to capture screenshots and screen recordings when you use the capture shortcuts.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>wheelcmd needs microphone access to include your voice in screen recordings.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>wheelcmd needs camera access to show your webcam bubble in screen recordings.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>wheelcmd controls Apple Notes to save AI answers as notes when you ask it to.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>wheelcmd uses your location to show directions from where you are when you search for a place.</string>
+	<key>SUFeedURL</key>
+	<string>https://github.com/nickljr91/wheelcmd/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>ME5O3xZ6PVGBURZRhxP4zaMpwyz5rq1w+dU/Kx8G8Nc=</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
+</dict>
+</plist>
