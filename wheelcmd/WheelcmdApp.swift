@@ -152,28 +152,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // Start as menu bar only app (no Dock icon)
         NSApp.setActivationPolicy(.accessory)
         
-        // Check if running UI tests - if so, reset to default state
-        let isUITesting = CommandLine.arguments.contains("--uitesting")
-        
-        if isUITesting {
-            // Clear UserDefaults to start with fresh data
-            if let bundleID = Bundle.main.bundleIdentifier {
-                UserDefaults.standard.removePersistentDomain(forName: bundleID)
-                UserDefaults.standard.synchronize()
-            }
-            // Clear saved window frame positions (stored in global defaults, not app domain)
-            // so the settings window opens at a default on-screen position during tests
-            let keysToRemove = UserDefaults.standard.dictionaryRepresentation().keys.filter {
-                $0.hasPrefix("NSWindow Frame")
-            }
-            for key in keysToRemove {
-                UserDefaults.standard.removeObject(forKey: key)
-            }
-            UserDefaults.standard.synchronize()
-        } else {
-            // Normal app launch - configuration already loaded in ConfigurationManager.init()
-        }
-        
         // Create the floating panel
         radialMenuPanel = RadialMenuPanel()
         
@@ -224,7 +202,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         MenuBarCollapseManager.shared.start()
 
         // Automations: catch up anything due while we weren't running, then arm the timer.
-        AutomationScheduler.shared.start()
+        // Never in a test run: that would execute the user's real scripts.
+        if !TestEnvironment.isRunningTests {
+            AutomationScheduler.shared.start()
+        }
 
         // "What's New": after an update, show the release notes for the versions skipped.
         WhatsNewController.shared.checkOnLaunch()

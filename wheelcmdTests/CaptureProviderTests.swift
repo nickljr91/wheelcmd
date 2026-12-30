@@ -286,22 +286,22 @@ final class CaptureProviderTests: XCTestCase {
         let custom = ShortcutConfig(key: "F5", modifiers: [.option, .shift])
         settings.setCaptureHotkey(custom, for: .screenshot)
 
-        let data = try XCTUnwrap(UserDefaults.standard.data(forKey: "captureScreenshotHotkey"))
+        let data = try XCTUnwrap(AppDefaults.store.data(forKey: "captureScreenshotHotkey"))
         let decoded = try JSONDecoder().decode(ShortcutConfig.self, from: data)
         XCTAssertEqual(decoded, custom)
 
         settings.setCaptureHotkey(nil, for: .screenshot)
-        XCTAssertNil(UserDefaults.standard.data(forKey: "captureScreenshotHotkey"))
+        XCTAssertNil(AppDefaults.store.data(forKey: "captureScreenshotHotkey"))
     }
 
     func testProviderPersistsAsRawValue() {
         settings.captureProvider = .cleanShotX
-        XCTAssertEqual(UserDefaults.standard.string(forKey: "captureProvider"), "cleanshot_x")
-        XCTAssertEqual(UserDefaults.standard.string(forKey: "lastExternalCaptureProvider"), "cleanshot_x")
+        XCTAssertEqual(AppDefaults.store.string(forKey: "captureProvider"), "cleanshot_x")
+        XCTAssertEqual(AppDefaults.store.string(forKey: "lastExternalCaptureProvider"), "cleanshot_x")
 
         settings.captureProvider = .builtIn
-        XCTAssertEqual(UserDefaults.standard.string(forKey: "captureProvider"), "built_in")
-        XCTAssertEqual(UserDefaults.standard.string(forKey: "lastExternalCaptureProvider"), "cleanshot_x", "Going back to built-in must not forget the external choice")
+        XCTAssertEqual(AppDefaults.store.string(forKey: "captureProvider"), "built_in")
+        XCTAssertEqual(AppDefaults.store.string(forKey: "lastExternalCaptureProvider"), "cleanshot_x", "Going back to built-in must not forget the external choice")
     }
 
     func testResetCaptureProviderSettings() {
@@ -317,7 +317,7 @@ final class CaptureProviderTests: XCTestCase {
         XCTAssertEqual(settings.captureCustomAppPath, "")
         XCTAssertEqual(settings.captureScreenshotHotkey, AppSettings.defaultCaptureProvider.defaultHotkey(for: .screenshot))
         XCTAssertEqual(
-            UserDefaults.standard.string(forKey: "lastExternalCaptureProvider"),
+            AppDefaults.store.string(forKey: "lastExternalCaptureProvider"),
             AppSettings.defaultCaptureProvider.isExternal ? AppSettings.defaultCaptureProvider.rawValue : nil
         )
     }

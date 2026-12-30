@@ -28,7 +28,7 @@ final class WhatsNewController {
     private let defaults: UserDefaults
     private let bundle: Bundle
 
-    init(defaults: UserDefaults = .standard, bundle: Bundle = .main) {
+    init(defaults: UserDefaults = AppDefaults.store, bundle: Bundle = .main) {
         self.defaults = defaults
         self.bundle = bundle
     }

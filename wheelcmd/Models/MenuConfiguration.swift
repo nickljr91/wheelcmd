@@ -626,13 +626,17 @@ class ConfigurationManager: ObservableObject {
     /// Current resolution source description
     @Published var resolutionSource: String = "Global"
 
-    private let configFileURL: URL
+    let configFileURL: URL
     private let appContextDetector = AppContextDetector.shared
     
     init() {
         // Store configuration in Application Support directory with fallback to temp
+        // (a throwaway folder in a test run, so tests never touch the user's own menu).
         let baseDir: URL
-        if let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
+        if TestEnvironment.isRunningTests {
+            baseDir = FileManager.default.temporaryDirectory
+                .appendingPathComponent("wheelcmd-tests-\(ProcessInfo.processInfo.processIdentifier)", isDirectory: true)
+        } else if let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
             baseDir = appSupport
         } else {
             // Fallback to temporary directory if Application Support is not available

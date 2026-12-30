@@ -82,7 +82,7 @@ final class MenuBarCollapseTests: XCTestCase {
         settings.menuBarIsCollapsed = true
         settings.menuBarAutoCollapseSeconds = 30
 
-        let defaults = UserDefaults.standard
+        let defaults = AppDefaults.store
         XCTAssertEqual(defaults.stringArray(forKey: "menuBarFavouriteBundleIDs"), ["com.example.persist"])
         XCTAssertTrue(defaults.bool(forKey: "menuBarCollapseEnabled"))
         XCTAssertTrue(defaults.bool(forKey: "menuBarIsCollapsed"))

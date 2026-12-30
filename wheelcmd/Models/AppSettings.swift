@@ -96,7 +96,7 @@ class AppSettings: ObservableObject {
     
     @Published var activateIfRunning: Bool {
         didSet {
-            UserDefaults.standard.set(activateIfRunning, forKey: activateIfRunningKey)
+            AppDefaults.store.set(activateIfRunning, forKey: activateIfRunningKey)
         }
     }
 
@@ -105,35 +105,35 @@ class AppSettings: ObservableObject {
     /// Folder screenshots are saved to (supports a leading `~`). Default: ~/Desktop.
     @Published var screenshotSaveFolder: String {
         didSet {
-            UserDefaults.standard.set(screenshotSaveFolder, forKey: screenshotSaveFolderKey)
+            AppDefaults.store.set(screenshotSaveFolder, forKey: screenshotSaveFolderKey)
         }
     }
 
     /// Default capture mode used by the wheel's quick screenshot button.
     @Published var screenshotCaptureMode: ScreenshotConfig.CaptureMode {
         didSet {
-            UserDefaults.standard.set(screenshotCaptureMode.rawValue, forKey: screenshotCaptureModeKey)
+            AppDefaults.store.set(screenshotCaptureMode.rawValue, forKey: screenshotCaptureModeKey)
         }
     }
 
     /// Whether to open each screenshot after it's captured.
     @Published var screenshotOpenAfterCapture: Bool {
         didSet {
-            UserDefaults.standard.set(screenshotOpenAfterCapture, forKey: screenshotOpenAfterCaptureKey)
+            AppDefaults.store.set(screenshotOpenAfterCapture, forKey: screenshotOpenAfterCaptureKey)
         }
     }
 
     /// When true, recordings save to the same folder as screenshots. Default: true.
     @Published var recordingUsesScreenshotFolder: Bool {
         didSet {
-            UserDefaults.standard.set(recordingUsesScreenshotFolder, forKey: recordingUsesScreenshotFolderKey)
+            AppDefaults.store.set(recordingUsesScreenshotFolder, forKey: recordingUsesScreenshotFolderKey)
         }
     }
 
     /// Custom folder for recordings (used when `recordingUsesScreenshotFolder` is false).
     @Published var recordingSaveFolder: String {
         didSet {
-            UserDefaults.standard.set(recordingSaveFolder, forKey: recordingSaveFolderKey)
+            AppDefaults.store.set(recordingSaveFolder, forKey: recordingSaveFolderKey)
         }
     }
 
@@ -147,9 +147,9 @@ class AppSettings: ObservableObject {
     /// provider's defaults (the user can then remap them).
     @Published var captureProvider: CaptureProvider {
         didSet {
-            UserDefaults.standard.set(captureProvider.rawValue, forKey: captureProviderKey)
+            AppDefaults.store.set(captureProvider.rawValue, forKey: captureProviderKey)
             if captureProvider.isExternal {
-                UserDefaults.standard.set(captureProvider.rawValue, forKey: lastExternalCaptureProviderKey)
+                AppDefaults.store.set(captureProvider.rawValue, forKey: lastExternalCaptureProviderKey)
             }
             if captureProvider != oldValue {
                 resetCaptureHotkeysToDefaults()
@@ -169,7 +169,7 @@ class AppSettings: ObservableObject {
 
     /// Path of the app chosen for `CaptureProvider.customApp` ("" = none chosen yet).
     @Published var captureCustomAppPath: String {
-        didSet { UserDefaults.standard.set(captureCustomAppPath, forKey: captureCustomAppPathKey) }
+        didSet { AppDefaults.store.set(captureCustomAppPath, forKey: captureCustomAppPathKey) }
     }
 
     /// For providers that document URL commands (CleanShot X, Shottr): trigger those
@@ -177,12 +177,12 @@ class AppSettings: ObservableObject {
     /// app's shortcuts are remapped. Ignored for providers without one.
     /// (Stored under the historical `cleanShotUsesURLScheme` key.)
     @Published var captureUsesURLCommands: Bool {
-        didSet { UserDefaults.standard.set(captureUsesURLCommands, forKey: cleanShotUsesURLSchemeKey) }
+        didSet { AppDefaults.store.set(captureUsesURLCommands, forKey: cleanShotUsesURLSchemeKey) }
     }
 
     /// The external app remembered from the last time one was chosen, or the default.
     private var rememberedExternalCaptureProvider: CaptureProvider {
-        Self.rememberedExternalCaptureProvider(defaults: UserDefaults.standard, key: lastExternalCaptureProviderKey)
+        Self.rememberedExternalCaptureProvider(defaults: AppDefaults.store, key: lastExternalCaptureProviderKey)
     }
 
     private static func rememberedExternalCaptureProvider(defaults: UserDefaults, key: String) -> CaptureProvider {
@@ -253,7 +253,7 @@ class AppSettings: ObservableObject {
 
     /// Reset every capture-provider setting to its default. Used by tests.
     func resetCaptureProviderSettings() {
-        UserDefaults.standard.removeObject(forKey: lastExternalCaptureProviderKey)
+        AppDefaults.store.removeObject(forKey: lastExternalCaptureProviderKey)
         captureProvider = Self.defaultCaptureProvider
         resetCaptureHotkeysToDefaults()
         captureCustomAppPath = ""
@@ -262,14 +262,14 @@ class AppSettings: ObservableObject {
 
     private func saveShortcut(_ shortcut: ShortcutConfig?, forKey key: String) {
         if let shortcut, let data = try? JSONEncoder().encode(shortcut) {
-            UserDefaults.standard.set(data, forKey: key)
+            AppDefaults.store.set(data, forKey: key)
         } else {
-            UserDefaults.standard.removeObject(forKey: key)
+            AppDefaults.store.removeObject(forKey: key)
         }
     }
 
     private static func loadShortcut(forKey key: String) -> ShortcutConfig? {
-        guard let data = UserDefaults.standard.data(forKey: key) else { return nil }
+        guard let data = AppDefaults.store.data(forKey: key) else { return nil }
         return try? JSONDecoder().decode(ShortcutConfig.self, from: data)
     }
 
@@ -278,14 +278,14 @@ class AppSettings: ObservableObject {
     /// Master switch for the Ask AI bar (the Spotlight-style palette).
     @Published var commandPaletteEnabled: Bool {
         didSet {
-            UserDefaults.standard.set(commandPaletteEnabled, forKey: commandPaletteEnabledKey)
+            AppDefaults.store.set(commandPaletteEnabled, forKey: commandPaletteEnabledKey)
         }
     }
 
     /// Typing a printable character while the wheel is open closes the wheel and opens
     /// the Ask AI bar with that character already in the prompt.
     @Published var wheelTypeToAskEnabled: Bool {
-        didSet { UserDefaults.standard.set(wheelTypeToAskEnabled, forKey: wheelTypeToAskEnabledKey) }
+        didSet { AppDefaults.store.set(wheelTypeToAskEnabled, forKey: wheelTypeToAskEnabledKey) }
     }
 
     /// True when the wheel should become the key window so it can see keystrokes.
@@ -303,27 +303,27 @@ class AppSettings: ObservableObject {
 
     /// The active LLM provider for "Ask AI" (one at a time).
     @Published var llmProvider: LLMProvider {
-        didSet { UserDefaults.standard.set(llmProvider.rawValue, forKey: llmProviderKey) }
+        didSet { AppDefaults.store.set(llmProvider.rawValue, forKey: llmProviderKey) }
     }
 
     /// The model id sent to the active provider.
     @Published var llmModel: String {
-        didSet { UserDefaults.standard.set(llmModel, forKey: llmModelKey) }
+        didSet { AppDefaults.store.set(llmModel, forKey: llmModelKey) }
     }
 
     /// Whether the AI may search the web (Anthropic server-side tool).
     @Published var webSearchEnabled: Bool {
-        didSet { UserDefaults.standard.set(webSearchEnabled, forKey: webSearchEnabledKey) }
+        didSet { AppDefaults.store.set(webSearchEnabled, forKey: webSearchEnabledKey) }
     }
 
     /// Fast web search (basic tool, no code-execution result filtering). Default on.
     @Published var webSearchFastMode: Bool {
-        didSet { UserDefaults.standard.set(webSearchFastMode, forKey: webSearchFastModeKey) }
+        didSet { AppDefaults.store.set(webSearchFastMode, forKey: webSearchFastModeKey) }
     }
 
     /// Folder AI-generated scripts are saved to (supports a leading `~`).
     @Published var aiScriptSaveFolder: String {
-        didSet { UserDefaults.standard.set(aiScriptSaveFolder, forKey: aiScriptSaveFolderKey) }
+        didSet { AppDefaults.store.set(aiScriptSaveFolder, forKey: aiScriptSaveFolderKey) }
     }
 
     /// The AI script folder expanded to an absolute path.
@@ -333,19 +333,19 @@ class AppSettings: ObservableObject {
 
     /// Whether AI chat sessions are saved to disk for later review.
     @Published var saveChatHistory: Bool {
-        didSet { UserDefaults.standard.set(saveChatHistory, forKey: saveChatHistoryKey) }
+        didSet { AppDefaults.store.set(saveChatHistory, forKey: saveChatHistoryKey) }
     }
 
     /// Apple Notes folder "Save to Notes" writes into. Empty = the account's default
     /// folder. A folder that doesn't exist yet is created on first save.
     @Published var notesExportFolder: String {
-        didSet { UserDefaults.standard.set(notesExportFolder, forKey: notesExportFolderKey) }
+        didSet { AppDefaults.store.set(notesExportFolder, forKey: notesExportFolderKey) }
     }
 
     /// Apple Notes account that folder belongs to (iCloud, On My Mac, …). Empty =
     /// the default account.
     @Published var notesExportAccount: String {
-        didSet { UserDefaults.standard.set(notesExportAccount, forKey: notesExportAccountKey) }
+        didSet { AppDefaults.store.set(notesExportAccount, forKey: notesExportAccountKey) }
     }
 
     // MARK: Menu bar collapse settings
@@ -353,32 +353,32 @@ class AppSettings: ObservableObject {
     /// Master switch for the menu-bar collapse feature (adds the chevron + separator
     /// items to the menu bar).
     @Published var menuBarCollapseEnabled: Bool {
-        didSet { UserDefaults.standard.set(menuBarCollapseEnabled, forKey: menuBarCollapseEnabledKey) }
+        didSet { AppDefaults.store.set(menuBarCollapseEnabled, forKey: menuBarCollapseEnabledKey) }
     }
 
     /// Whether the hidden section is currently collapsed. Persisted so the menu bar
     /// comes back collapsed after a relaunch.
     @Published var menuBarIsCollapsed: Bool {
-        didSet { UserDefaults.standard.set(menuBarIsCollapsed, forKey: menuBarIsCollapsedKey) }
+        didSet { AppDefaults.store.set(menuBarIsCollapsed, forKey: menuBarIsCollapsedKey) }
     }
 
     /// Seconds after an expand before the hidden section collapses again. 0 = never.
     @Published var menuBarAutoCollapseSeconds: Int {
-        didSet { UserDefaults.standard.set(menuBarAutoCollapseSeconds, forKey: menuBarAutoCollapseSecondsKey) }
+        didSet { AppDefaults.store.set(menuBarAutoCollapseSeconds, forKey: menuBarAutoCollapseSecondsKey) }
     }
 
     /// When true (default), clicking the chevron while collapsed drops down a list
     /// of the hidden items to pick from instead of expanding the bar — keeps the
     /// bar tidy on notched MacBooks where expanded items get cut off.
     @Published var menuBarChevronShowsList: Bool {
-        didSet { UserDefaults.standard.set(menuBarChevronShowsList, forKey: menuBarChevronShowsListKey) }
+        didSet { AppDefaults.store.set(menuBarChevronShowsList, forKey: menuBarChevronShowsListKey) }
     }
 
     /// Bundle identifiers of the menu-bar apps that stay visible when collapsed.
     /// Capped at `menuBarFavouritesLimit`; order = order the user picked them.
     @Published var menuBarFavouriteBundleIDs: [String] {
         didSet {
-            UserDefaults.standard.set(menuBarFavouriteBundleIDs, forKey: menuBarFavouriteBundleIDsKey)
+            AppDefaults.store.set(menuBarFavouriteBundleIDs, forKey: menuBarFavouriteBundleIDsKey)
             NotificationCenter.default.post(name: .menuBarFavouritesChanged, object: nil)
         }
     }
@@ -478,56 +478,56 @@ class AppSettings: ObservableObject {
     
     private init() {
         // Load saved settings or use defaults
-        if let savedModifiers = UserDefaults.standard.array(forKey: wheelHotkeyModifiersKey) as? [String] {
+        if let savedModifiers = AppDefaults.store.array(forKey: wheelHotkeyModifiersKey) as? [String] {
             self.wheelHotkeyModifiers = savedModifiers.compactMap { KeyModifier(rawValue: $0) }
         } else {
             // Default: Shift + Z
             self.wheelHotkeyModifiers = [.shift]
         }
         
-        self.wheelHotkeyKeyCode = UserDefaults.standard.string(forKey: wheelHotkeyKeyCodeKey) ?? "z"
+        self.wheelHotkeyKeyCode = AppDefaults.store.string(forKey: wheelHotkeyKeyCodeKey) ?? "z"
         
         // Load double press settings
-        self.doublePressEnabled = UserDefaults.standard.bool(forKey: doublePressEnabledKey)
-        self.doublePressKeyCode = UserDefaults.standard.string(forKey: doublePressKeyCodeKey) ?? "space"
-        let threshold = UserDefaults.standard.double(forKey: doublePressTimeThresholdKey)
+        self.doublePressEnabled = AppDefaults.store.bool(forKey: doublePressEnabledKey)
+        self.doublePressKeyCode = AppDefaults.store.string(forKey: doublePressKeyCodeKey) ?? "space"
+        let threshold = AppDefaults.store.double(forKey: doublePressTimeThresholdKey)
         self.doublePressTimeThreshold = threshold == 0 ? 0.3 : threshold
         
         // Load activate if running setting (default: true)
-        if UserDefaults.standard.object(forKey: activateIfRunningKey) != nil {
-            self.activateIfRunning = UserDefaults.standard.bool(forKey: activateIfRunningKey)
+        if AppDefaults.store.object(forKey: activateIfRunningKey) != nil {
+            self.activateIfRunning = AppDefaults.store.bool(forKey: activateIfRunningKey)
         } else {
             self.activateIfRunning = true
         }
 
         // Load screen capture settings
-        self.screenshotSaveFolder = UserDefaults.standard.string(forKey: screenshotSaveFolderKey)
+        self.screenshotSaveFolder = AppDefaults.store.string(forKey: screenshotSaveFolderKey)
             ?? AppSettings.defaultScreenshotSaveFolder
-        if let modeRaw = UserDefaults.standard.string(forKey: screenshotCaptureModeKey),
+        if let modeRaw = AppDefaults.store.string(forKey: screenshotCaptureModeKey),
            let mode = ScreenshotConfig.CaptureMode(rawValue: modeRaw) {
             self.screenshotCaptureMode = mode
         } else {
             self.screenshotCaptureMode = .selection
         }
-        self.screenshotOpenAfterCapture = UserDefaults.standard.bool(forKey: screenshotOpenAfterCaptureKey)
+        self.screenshotOpenAfterCapture = AppDefaults.store.bool(forKey: screenshotOpenAfterCaptureKey)
 
         // Load recording save location (default: same folder as screenshots).
-        if UserDefaults.standard.object(forKey: recordingUsesScreenshotFolderKey) != nil {
-            self.recordingUsesScreenshotFolder = UserDefaults.standard.bool(forKey: recordingUsesScreenshotFolderKey)
+        if AppDefaults.store.object(forKey: recordingUsesScreenshotFolderKey) != nil {
+            self.recordingUsesScreenshotFolder = AppDefaults.store.bool(forKey: recordingUsesScreenshotFolderKey)
         } else {
             self.recordingUsesScreenshotFolder = true
         }
-        self.recordingSaveFolder = UserDefaults.standard.string(forKey: recordingSaveFolderKey)
+        self.recordingSaveFolder = AppDefaults.store.string(forKey: recordingSaveFolderKey)
             ?? AppSettings.defaultRecordingSaveFolder
 
         // Load capture provider. A stored built-in choice (or none) is resolved to an
         // external app while the built-in stack is hidden; its default hotkeys are
         // filled in when nothing was stored, so a fresh install works out of the box.
-        let storedProvider = UserDefaults.standard.string(forKey: captureProviderKey)
+        let storedProvider = AppDefaults.store.string(forKey: captureProviderKey)
             .flatMap(CaptureProvider.init(rawValue:)) ?? .builtIn
         let resolvedProvider = AppSettings.resolvedCaptureProvider(
             stored: storedProvider,
-            remembered: AppSettings.rememberedExternalCaptureProvider(defaults: UserDefaults.standard, key: lastExternalCaptureProviderKey)
+            remembered: AppSettings.rememberedExternalCaptureProvider(defaults: AppDefaults.store, key: lastExternalCaptureProviderKey)
         )
         let substitutedProvider = resolvedProvider != storedProvider
         self.captureProvider = resolvedProvider
@@ -535,69 +535,69 @@ class AppSettings: ObservableObject {
             ?? (substitutedProvider ? resolvedProvider.defaultHotkey(for: .screenshot) : nil)
         self.captureRecordingHotkey = AppSettings.loadShortcut(forKey: captureRecordingHotkeyKey)
             ?? (substitutedProvider ? resolvedProvider.defaultHotkey(for: .recording) : nil)
-        self.captureCustomAppPath = UserDefaults.standard.string(forKey: captureCustomAppPathKey) ?? ""
-        self.captureUsesURLCommands = UserDefaults.standard.object(forKey: cleanShotUsesURLSchemeKey) == nil
+        self.captureCustomAppPath = AppDefaults.store.string(forKey: captureCustomAppPathKey) ?? ""
+        self.captureUsesURLCommands = AppDefaults.store.object(forKey: cleanShotUsesURLSchemeKey) == nil
             ? true
-            : UserDefaults.standard.bool(forKey: cleanShotUsesURLSchemeKey)
+            : AppDefaults.store.bool(forKey: cleanShotUsesURLSchemeKey)
 
         // Load command palette / AI search settings
-        if UserDefaults.standard.object(forKey: commandPaletteEnabledKey) != nil {
-            self.commandPaletteEnabled = UserDefaults.standard.bool(forKey: commandPaletteEnabledKey)
+        if AppDefaults.store.object(forKey: commandPaletteEnabledKey) != nil {
+            self.commandPaletteEnabled = AppDefaults.store.bool(forKey: commandPaletteEnabledKey)
         } else {
             self.commandPaletteEnabled = true
         }
-        if UserDefaults.standard.object(forKey: wheelTypeToAskEnabledKey) != nil {
-            self.wheelTypeToAskEnabled = UserDefaults.standard.bool(forKey: wheelTypeToAskEnabledKey)
+        if AppDefaults.store.object(forKey: wheelTypeToAskEnabledKey) != nil {
+            self.wheelTypeToAskEnabled = AppDefaults.store.bool(forKey: wheelTypeToAskEnabledKey)
         } else {
             self.wheelTypeToAskEnabled = true
         }
-        if let savedSearchModifiers = UserDefaults.standard.array(forKey: searchHotkeyModifiersKey) as? [String] {
+        if let savedSearchModifiers = AppDefaults.store.array(forKey: searchHotkeyModifiersKey) as? [String] {
             self.searchHotkeyModifiers = savedSearchModifiers.compactMap { KeyModifier(rawValue: $0) }
         } else {
             // Default: ⌥ + Space (Spotlight is ⌘Space; can't be disabled programmatically).
             self.searchHotkeyModifiers = [.option]
         }
-        self.searchHotkeyKeyCode = UserDefaults.standard.string(forKey: searchHotkeyKeyCodeKey) ?? "space"
-        if let providerRaw = UserDefaults.standard.string(forKey: llmProviderKey),
+        self.searchHotkeyKeyCode = AppDefaults.store.string(forKey: searchHotkeyKeyCodeKey) ?? "space"
+        if let providerRaw = AppDefaults.store.string(forKey: llmProviderKey),
            let provider = LLMProvider(rawValue: providerRaw) {
             self.llmProvider = provider
         } else {
             self.llmProvider = .anthropic
         }
-        self.llmModel = UserDefaults.standard.string(forKey: llmModelKey)
+        self.llmModel = AppDefaults.store.string(forKey: llmModelKey)
             ?? LLMProvider.anthropic.defaultModel
-        if UserDefaults.standard.object(forKey: webSearchEnabledKey) != nil {
-            self.webSearchEnabled = UserDefaults.standard.bool(forKey: webSearchEnabledKey)
+        if AppDefaults.store.object(forKey: webSearchEnabledKey) != nil {
+            self.webSearchEnabled = AppDefaults.store.bool(forKey: webSearchEnabledKey)
         } else {
             self.webSearchEnabled = true
         }
-        if UserDefaults.standard.object(forKey: webSearchFastModeKey) != nil {
-            self.webSearchFastMode = UserDefaults.standard.bool(forKey: webSearchFastModeKey)
+        if AppDefaults.store.object(forKey: webSearchFastModeKey) != nil {
+            self.webSearchFastMode = AppDefaults.store.bool(forKey: webSearchFastModeKey)
         } else {
             self.webSearchFastMode = true
         }
-        self.aiScriptSaveFolder = UserDefaults.standard.string(forKey: aiScriptSaveFolderKey)
+        self.aiScriptSaveFolder = AppDefaults.store.string(forKey: aiScriptSaveFolderKey)
             ?? AppSettings.defaultAIScriptSaveFolder
-        if UserDefaults.standard.object(forKey: saveChatHistoryKey) != nil {
-            self.saveChatHistory = UserDefaults.standard.bool(forKey: saveChatHistoryKey)
+        if AppDefaults.store.object(forKey: saveChatHistoryKey) != nil {
+            self.saveChatHistory = AppDefaults.store.bool(forKey: saveChatHistoryKey)
         } else {
             self.saveChatHistory = true
         }
-        self.notesExportFolder = UserDefaults.standard.string(forKey: notesExportFolderKey) ?? ""
-        self.notesExportAccount = UserDefaults.standard.string(forKey: notesExportAccountKey) ?? ""
+        self.notesExportFolder = AppDefaults.store.string(forKey: notesExportFolderKey) ?? ""
+        self.notesExportAccount = AppDefaults.store.string(forKey: notesExportAccountKey) ?? ""
 
         // Load menu-bar collapse settings (feature off by default).
-        self.menuBarCollapseEnabled = UserDefaults.standard.bool(forKey: menuBarCollapseEnabledKey)
-        self.menuBarIsCollapsed = UserDefaults.standard.bool(forKey: menuBarIsCollapsedKey)
-        if UserDefaults.standard.object(forKey: menuBarAutoCollapseSecondsKey) != nil {
-            self.menuBarAutoCollapseSeconds = UserDefaults.standard.integer(forKey: menuBarAutoCollapseSecondsKey)
+        self.menuBarCollapseEnabled = AppDefaults.store.bool(forKey: menuBarCollapseEnabledKey)
+        self.menuBarIsCollapsed = AppDefaults.store.bool(forKey: menuBarIsCollapsedKey)
+        if AppDefaults.store.object(forKey: menuBarAutoCollapseSecondsKey) != nil {
+            self.menuBarAutoCollapseSeconds = AppDefaults.store.integer(forKey: menuBarAutoCollapseSecondsKey)
         } else {
             self.menuBarAutoCollapseSeconds = AppSettings.defaultMenuBarAutoCollapseSeconds
         }
-        let savedFavourites = UserDefaults.standard.stringArray(forKey: menuBarFavouriteBundleIDsKey) ?? []
+        let savedFavourites = AppDefaults.store.stringArray(forKey: menuBarFavouriteBundleIDsKey) ?? []
         self.menuBarFavouriteBundleIDs = Array(savedFavourites.prefix(AppSettings.menuBarFavouritesLimit))
-        if UserDefaults.standard.object(forKey: menuBarChevronShowsListKey) != nil {
-            self.menuBarChevronShowsList = UserDefaults.standard.bool(forKey: menuBarChevronShowsListKey)
+        if AppDefaults.store.object(forKey: menuBarChevronShowsListKey) != nil {
+            self.menuBarChevronShowsList = AppDefaults.store.bool(forKey: menuBarChevronShowsListKey)
         } else {
             self.menuBarChevronShowsList = true
         }
@@ -605,8 +605,8 @@ class AppSettings: ObservableObject {
 
     private func saveSearchHotkey() {
         let modifierStrings = searchHotkeyModifiers.map { $0.rawValue }
-        UserDefaults.standard.set(modifierStrings, forKey: searchHotkeyModifiersKey)
-        UserDefaults.standard.set(searchHotkeyKeyCode, forKey: searchHotkeyKeyCodeKey)
+        AppDefaults.store.set(modifierStrings, forKey: searchHotkeyModifiersKey)
+        AppDefaults.store.set(searchHotkeyKeyCode, forKey: searchHotkeyKeyCodeKey)
         NotificationCenter.default.post(name: .searchHotkeyChanged, object: nil)
     }
 
@@ -640,17 +640,17 @@ class AppSettings: ObservableObject {
     
     private func saveWheelHotkey() {
         let modifierStrings = wheelHotkeyModifiers.map { $0.rawValue }
-        UserDefaults.standard.set(modifierStrings, forKey: wheelHotkeyModifiersKey)
-        UserDefaults.standard.set(wheelHotkeyKeyCode, forKey: wheelHotkeyKeyCodeKey)
+        AppDefaults.store.set(modifierStrings, forKey: wheelHotkeyModifiersKey)
+        AppDefaults.store.set(wheelHotkeyKeyCode, forKey: wheelHotkeyKeyCodeKey)
         
         // Notify that hotkey has changed
         NotificationCenter.default.post(name: .wheelHotkeyChanged, object: nil)
     }
     
     private func saveDoublePressSettings() {
-        UserDefaults.standard.set(doublePressEnabled, forKey: doublePressEnabledKey)
-        UserDefaults.standard.set(doublePressKeyCode, forKey: doublePressKeyCodeKey)
-        UserDefaults.standard.set(doublePressTimeThreshold, forKey: doublePressTimeThresholdKey)
+        AppDefaults.store.set(doublePressEnabled, forKey: doublePressEnabledKey)
+        AppDefaults.store.set(doublePressKeyCode, forKey: doublePressKeyCodeKey)
+        AppDefaults.store.set(doublePressTimeThreshold, forKey: doublePressTimeThresholdKey)
     }
     
     // Check if an event matches the current wheel hotkey
